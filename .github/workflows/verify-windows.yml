@@ -1,0 +1,35 @@
+name: Verify Windows build
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify toolchain inputs and build unsigned packages
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Expand-VerifiedPackage($url, $sha, $folder) {
+            $zip = Join-Path $env:RUNNER_TEMP "$folder.zip"
+            Invoke-WebRequest $url -OutFile $zip
+            if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $sha) { throw "Unexpected hash for $folder" }
+            Expand-Archive -LiteralPath $zip -DestinationPath $folder
+          }
+          $nuget = 'https://api.nuget.org/v3-flatcontainer'
+          Expand-VerifiedPackage "$nuget/microsoft.netframework.referenceassemblies.net35/1.0.3/microsoft.netframework.referenceassemblies.net35.1.0.3.nupkg" 'B16156111A88670D91A757FBD465FCB4856E034B1A4D523AE2C41A470F3578F9' net35
+          Expand-VerifiedPackage "$nuget/tools.innosetup/6.4.3/tools.innosetup.6.4.3.nupkg" '9D67A2B1155CA5BC825475CEB907AA357C5FEB42E474CFD5347EDDEEF5AD92A5' compiler
+          # Only the four third-party ZIP tools files are copied by build.ps1.
+          Expand-VerifiedPackage 'https://github.com/mursaleen24689/myd-converter/releases/download/v1.2.1/MyD-Converter-Portable.zip' '8941c808742281f9bd3464b3499b9ed88833f704455e9287c7c37fa410dd570a' dependencies
+          ./build.ps1 -Tools "$PWD/dependencies/ZIP tools" -ISCC "$PWD/compiler/tools/ISCC.exe"
+          foreach ($file in 'MyD-Converter-Setup.exe','MyD-Converter-Portable.zip','MyD-Office-Check.exe') {
+            if ((Get-Item "release/$file").Length -eq 0) { throw "Empty package $file" }
+            Get-FileHash "release/$file" | Format-List
+          }
