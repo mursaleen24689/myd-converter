@@ -110,6 +110,10 @@ The packaged app counts **10 successfully converted source files** in trial mode
 
 Diagnostics stay on your PC. Review any report before sharing it. For [bug reports](https://github.com/mursaleen24689/myd-converter/issues), include the MyD version, Windows and Office versions, and the error message. Keep personal paths, documents, request codes and activation keys private.
 
+## Contact
+
+For license requests, activation help, or project inquiries, email Mursaleen at [mursaleen@neduet.edu.pk](mailto:mursaleen@neduet.edu.pk). Please include the project name in the subject.
+
 ## Source and license
 
 See the [build guide](./BUILD.md) for compiler requirements and packaging steps. MyD Converter source is available under the [MIT License](./LICENSE), including permission to modify and redistribute it with the required notice. The trial describes the behavior of the published binaries. The bundled 7-Zip utility has its own license and source archive in **ZIP tools**. Microsoft Office and WinRAR are separate products.
