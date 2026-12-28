@@ -35,18 +35,19 @@ internal static class Check {
  }
  static string Run(string name){
   using(var p=Process.Start(new ProcessStartInfo(Application.ExecutablePath,"--"+name){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true})){
-   if(!p.WaitForExit(60000)){try{p.Kill();}catch{}return name+": timed out. Check for an Office setup or sign-in window.";}
-   return p.StandardOutput.ReadToEnd().Trim();
+   if(!p.WaitForExit(600000)){try{p.Kill();}catch{}return name+": timed out after 10 minutes. Check for an Office setup or sign-in window.";}
+   string result=p.StandardOutput.ReadToEnd().Trim(); return result.Length>0 ? result : name+": No result. Exit code "+p.ExitCode;
   }
  }
  [STAThread]static int Main(string[] args){
   if(args.Length==1 && (args[0]=="--Word"||args[0]=="--Excel"))return Probe(args[0]=="--Word");
   Application.EnableVisualStyles();
   using(var f=new Form{Text="MyD Office Check",StartPosition=FormStartPosition.CenterScreen,ClientSize=new System.Drawing.Size(595,195),Font=new System.Drawing.Font("Segoe UI",10)}){
-   var report=new TextBox{ReadOnly=true,Multiline=true,Dock=DockStyle.Fill,ScrollBars=ScrollBars.Vertical,Text="Testing desktop Word and Excel using temporary samples…"};
+   var report=new TextBox{ReadOnly=true,Multiline=true,Dock=DockStyle.Fill,ScrollBars=ScrollBars.Vertical,Text="Testing desktop Word and Excel using temporary samples. Slow Office startup can take several minutes…"};
    var copy=new Button{Text="Copy results",Dock=DockStyle.Bottom,Height=36,Enabled=false};copy.Click+=delegate{Clipboard.SetText(report.Text);};
    f.Controls.Add(report);f.Controls.Add(copy);
    f.Shown+=delegate{var thread=new Thread(delegate(){string text;try{text=Run("Word")+"\r\n\r\n"+Run("Excel");}catch(Exception ex){text="Checker could not finish: "+ex.GetType().Name;}if(!f.IsDisposed&&f.IsHandleCreated)try{f.BeginInvoke((MethodInvoker)delegate{report.Text=text;copy.Enabled=true;});}catch(InvalidOperationException){}});thread.IsBackground=true;thread.Start();};Application.Run(f);
   }return 0;
  }
 }
+
