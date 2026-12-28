@@ -1,0 +1,13 @@
+/build/
+/release/
+/vendor/
+/net35/
+*.vault
+*.key
+*.pem
+*.pfx
+*.log
+*.zip
+*.exe
+*.pdb
+/owner/
