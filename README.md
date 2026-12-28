@@ -9,7 +9,7 @@
 
 <p align="center"><a href="#installation">Installation</a> · <a href="#terminal-installation">PowerShell</a> · <a href="#first-conversion">First conversion</a> · <a href="#activation">Activation</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="./BUILD.md">Build from source</a></p>
 
-## MyD Converter
+# MyD Converter — Word and Excel to PDF for Windows
 
 Turn a folder of documents into PDFs in one batch. MyD uses the desktop versions of Word and Excel on your PC. The published app includes a **10-file trial**.
 
