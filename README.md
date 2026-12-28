@@ -110,6 +110,20 @@ The packaged app counts **10 successfully converted source files** in trial mode
 
 Diagnostics stay on your PC. Review any report before sharing it. For [bug reports](https://github.com/mursaleen24689/myd-converter/issues), include the MyD version, Windows and Office versions, and the error message. Keep personal paths, documents, request codes and activation keys private.
 
+## Code signing policy
+
+**Current status** — v1.2.1 is unsigned. We are seeking SignPath Foundation review. No signing certificate or approval has been granted for this release.
+
+Proposed attribution for future approved releases only — Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+The [individual maintainer](https://github.com/mursaleen24689) is the author, reviewer of external contributions and signing approver. Every signing request requires manual approval after checking the source revision and build. Only MyD binaries built from reviewed source are in scope. Bundled third-party tools are excluded from signing. The [Windows verification workflow](./.github/workflows/verify-windows.yml) builds unsigned files and does not publish releases.
+
+## Privacy policy
+
+MyD processes documents using desktop Microsoft Office. MyD does not automatically send documents, diagnostics or activation details to the maintainer. Input and output paths may be on network or cloud-synced storage you select. Microsoft Office and connected services operate under their own settings and the [Microsoft privacy statement](https://privacy.microsoft.com/privacystatement).
+
+Trial and activation state are stored locally. A device identifier is used locally to derive the activation request code. If you choose to request a free key, share only the request code privately with the maintainer. Emailing support shares your address and the information you include. Review diagnostics for personal information before sharing. Do not post device identifiers or licence keys in public issues.
+
 ## Contact
 
 For license requests, activation help, or project inquiries, email Mursaleen at [mursaleen@neduet.edu.pk](mailto:mursaleen@neduet.edu.pk). Please include the project name in the subject.
