@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 284" role="img" aria-labelledby="title desc">
+<title id="title">MyD Converter</title>
+<desc id="desc">Batch Word and Excel to PDF on Windows</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#0e233d"/><stop offset="1" stop-color="#0b514f"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#8effe0" opacity=".17"/></pattern>
+</defs>
+<rect width="1200" height="284" rx="24" fill="url(#bg)"/>
+<path fill="url(#dots)" d="M691 0h485v284H691z"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="63" y="66" font-weight="700" font-size="19" letter-spacing="4" fill="#67e5cd">WINDOWS  /  DESKTOP</text>
+<text x="58" y="154" font-size="83" font-weight="700" letter-spacing="-3" fill="#fff">MyD Converter</text>
+<text x="63" y="215" font-size="31" fill="#cbe9ef">Batch convert Word and Excel files to PDF</text>
+<g font-weight="700" text-anchor="middle">
+<rect x="766" y="44" width="84" height="84" rx="16" fill="#347adb"/>
+<rect x="766" y="156" width="84" height="84" rx="16" fill="#128453"/>
+<g fill="#fff" font-size="45"><text x="808" y="102">W</text><text x="808" y="214">X</text></g>
+<path d="M861 86h10q23 0 23 23v66q0 23-23 23h-10m33-56h67m-18-18 18 18-18 18" fill="none" stroke="#69e5ce" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#f3fafb" d="M999 48h79l50 50v122q0 16-16 16H999q-16 0-16-16V64q0-16 16-16"/>
+<path d="M1078 48v50h50" fill="#abcbd7"/>
+<path stroke="#a5bdc7" stroke-width="7" stroke-linecap="round" d="M1009 120h90m-90 19h54"/>
+<rect x="1004" y="161" width="102" height="52" rx="9" fill="#bf4141"/>
+<text x="1055" y="198" font-size="31" fill="white">PDF</text>
+</g></g></svg>
